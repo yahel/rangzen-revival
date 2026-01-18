@@ -6,12 +6,13 @@ date: "January 18, 2026"
 version: "0.2"
 ---
 
-# DISSENT-NETWORKING: RANGZEN REVIVAL PROJECT
+# DISSENT-NETWORKING: 
+RANGZEN REVIVAL PROJECT
 ## Circumventing Internet Blackouts in Iran
 ### A De Novo Group Initiative
 
 **January 18, 2026 | Version 0.2**  
-**Lead Organization: De Novo Group (501(c)(3))**  
+**Organization: De Novo Group (501(c)(3))**  
 **Technical Lead: Yahel Ben-David, Ph.D**
 
 ---
@@ -697,7 +698,7 @@ Development begins January 19, 2026. With your help on distribution and testing,
 
 ---
 
-*De Novo Group is a 501(c)(3) nonprofit organization. EIN: [To be added]*
+*De Novo Group is a 501(c)(3) nonprofit organization. EIN: 26-3544198 | CA Registry: CT0157263*
 
 *For technical details, see the original research: [arXiv:1612.03371](https://arxiv.org/abs/1612.03371)*
 

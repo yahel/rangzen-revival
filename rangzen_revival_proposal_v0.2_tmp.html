@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>rangzen_revival_proposal_v0.2.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="dissent-networking-rangzen-revival-project">DISSENT-NETWORKING: RANGZEN REVIVAL PROJECT</h1>
+<h2 id="circumventing-internet-blackouts-in-iran">Circumventing Internet Blackouts in Iran</h2>
+<h3 id="a-de-novo-group-initiative">A De Novo Group Initiative</h3>
+<p><strong>January 18, 2026 | Version 0.2</strong><br>
+<strong>Lead Organization: De Novo Group (501(c)(3))</strong><br>
+<strong>Technical Lead: Dr. Yahel Ben-David</strong></p>
+<hr>
+<h2 id="executive-summary">EXECUTIVE SUMMARY</h2>
+<p>As Iran enters its second week of the most severe internet blackout in its history—disconnecting 92 million residents during the largest uprising since the 1979 Islamic Revolution—the need for infrastructure-independent communication has never been more urgent. This proposal from <strong>De Novo Group</strong>, a California-based 501(c)(3) nonprofit with extensive experience deploying critical communications infrastructure in conflict zones and developing regions, outlines the revival of <strong>Rangzen (formerly Murmur)</strong>, a groundbreaking anonymous micro-blogging system specifically designed for this scenario.</p>
+<h3 id="the-groundbreaking-technology-communication-without-infrastructure">The Groundbreaking Technology: Communication Without Infrastructure</h3>
+<p><strong>For most people, the idea of sending messages without internet, cellular data, or WiFi networks seems impossible.</strong> We've been conditioned to believe that communication requires infrastructure—cell towers, fiber optic cables, satellites, or at minimum, a WiFi router. <strong>Rangzen shatters this assumption entirely.</strong></p>
+<p><strong>Imagine this:</strong> You're at a protest in Tehran. The government has shut down the internet, disabled cellular networks, and even blocked SMS. Yet you can still send a message that says <em>&quot;Police blocking Azadi Square—alternate route via Valiasr Street&quot;</em> and within minutes, that message reaches thousands of protesters across the city. <strong>No cell towers. No internet. No infrastructure whatsoever.</strong> Just the smartphones already in everyone's pockets.</p>
+<p><strong>How is this possible?</strong> Rangzen turns your phone into both a radio transmitter and a living piece of the network itself. Using the same Bluetooth technology that connects your wireless headphones and the same WiFi Direct that lets you share photos between phones, Rangzen creates what researchers call a <strong>&quot;Delay-Tolerant Mesh Network&quot;</strong>—a decentralized web of devices that pass messages from person to person, like a high-tech version of passing notes in class, except it happens automatically, invisibly, and can reach thousands of people.</p>
+<p><strong>Here's the jaw-dropping part:</strong> When two Rangzen users walk past each other on the street—even complete strangers—their phones automatically detect each other, connect, and exchange hundreds of messages. Your phone becomes a relay station. If you received a message about protest locations from someone downtown, and you walk to a different neighborhood, your phone automatically shares that message with everyone you pass. Those people's phones then share it with everyone <em>they</em> pass.</p>
+<p><strong>Even more powerful:</strong> A person traveling on a bus between two cities becomes a carrier bridging otherwise isolated communities. Messages collected in Tehran during the morning ride reach Isfahan in the evening, and vice versa—connecting partitioned protest networks across geographic distances. This delay-tolerant networking means the mesh heals around disruptions and spans gaps that would break traditional systems.</p>
+<p>This isn't theoretical. The original Rangzen research team at UC Berkeley (2015-2016) built a working prototype funded by a <strong>$2M U.S. State Department grant to De Novo Group</strong> that ran on ordinary Android phones and validated the propagation mathematics through computer simulations using real mobility data from cities like San Francisco and Milan. The physics works. The cryptography is sound. The code ran successfully and underwent third-party security audit by iSEC. What was missing was the political will and deployment resources—until now.</p>
+<h3 id="four-fundamental-advantages-over-all-alternatives">Four Fundamental Advantages Over All Alternatives</h3>
+<p>Rangzen possesses <strong>four architectural innovations</strong> that make it uniquely suited for Iran 2026—advantages that cannot be retrofitted into any existing tool:</p>
+<p><strong>0. COMPLETE ANONYMITY</strong> — Participants in the Rangzen network are anonymous, providing critical protection against regime identification and retribution. Users cannot be identified through their messages or network participation. Yet—and this sounds improbable but is mathematically validated—while preserving anonymity, messages from trusted dissent leaders (those trusted by more real people, who are themselves trusted by more people) are automatically prioritized and propagate faster through the network.</p>
+<p><strong>1. EPIDEMIC BROADCAST PROPAGATION</strong> — Unlike messaging apps that require you to know who you're sending to, Rangzen lets you broadcast to everyone. Messages spread virally through physical proximity, reaching strangers automatically as people move through crowds. One person can inform thousands without knowing any of their names or phone numbers.</p>
+<p><strong>2. CRYPTOGRAPHIC SOCIAL TRUST FILTERING (PSI-Ca)</strong> — Rangzen automatically detects and suppresses regime propaganda using a breakthrough cryptographic protocol. When your phone meets another, they compute how many mutual friends you have <em>without revealing who those friends are</em>. Messages from people with many mutual friends propagate faster; messages from infiltrators (who have few real friendships) get automatically filtered. This is Sybil-defense—the same mathematical principle that protects Bitcoin—applied to protest communication.</p>
+<p><strong>3. PRIORITY-BASED MESSAGE ROUTING</strong> — Not all messages are equal. <em>&quot;Police arresting protesters at Valiasr Square&quot;</em> is more urgent than casual conversation. Rangzen automatically prioritizes critical safety information based on social trust, ensuring that in bandwidth-constrained scenarios (when hundreds of phones are trying to connect simultaneously), the most important messages get through first.</p>
+<p>A comprehensive technical evaluation demonstrates that <strong>no existing tool—not Briar, Bridgefy, Session, nor any mesh networking solution—possesses these four capabilities simultaneously.</strong> Briar is fundamentally a point-to-point messaging system without broadcast capability or spam filtering. Bridgefy lacks anonymity and has known security vulnerabilities. Session requires internet connectivity. LoRa mesh requires specialized hardware. <strong>Rangzen is the only system architected from first principles for anonymous, resilient, broadcast dissent communication during total infrastructure blackout.</strong></p>
+<h3 id="time-critical-window-this-is-happening-now">Time-Critical Window: This Is Happening Now</h3>
+<p><strong>This is not an academic exercise—it's a time-critical deployment opportunity.</strong> Iran's blackout is planned to extend through March 20, 2026 (Iranian New Year), providing a critical window for a technology specifically designed for this exact threat model.</p>
+<p><strong>Development begins January 19, 2026</strong> at Dr. Ben-David's own expense and time. The technical analysis demonstrates that Rangzen's epidemic broadcast model, PSI-Ca social trust, and priority routing represent fundamental design innovations that cannot be replicated by patching existing tools. For the Iran 2026 use case—mass protest coordination during total infrastructure blackout with active state-level infiltration—Rangzen is architecturally superior to all alternatives.</p>
+<hr>
+<h2 id="the-ask-how-you-can-help">THE ASK: HOW YOU CAN HELP</h2>
+<p><strong>We need your help in two critical areas:</strong></p>
+<h3 id="1-distribution-in-iran">1. Distribution in Iran</h3>
+<p>We need connections to networks capable of distributing the application inside Iran during the blackout. This includes:</p>
+<ul>
+<li>Diaspora communities with family connections</li>
+<li>NGOs with established Iran operations</li>
+<li>Journalists and media organizations with Iran presence</li>
+<li>Underground distribution networks</li>
+</ul>
+<ul>
+<li>We are already in communication with relevant entities that wish to remain anonymous.</li>
+</ul>
+<p><em>This is the most sensitive and challenging aspect of the project.</em></p>
+<h3 id="2-large-scale-qa-volunteers">2. Large-Scale QA Volunteers</h3>
+<p>We need hundreds to thousands of volunteers, ideally in a contained area, like a US-state, or even better SF-Bay-area, to test the application on their phones. Testers will:</p>
+<ul>
+<li>Install the app and enable QA mode (a checkbox, unchecked by default)</li>
+<li>Go about their daily lives while the app runs in background</li>
+<li>Automatically provide crash reports, bug data, and message propagation analytics</li>
+</ul>
+<p><strong>QA Mode Details:</strong> While in QA mode, message propagation itself does NOT use Internet (cellular or WiFi)—simulating the expected scenario in Iran. Internet connectivity is used only for technical telemetry to enable rapid code refinement.</p>
+<h3 id="contact-us">Contact Us</h3>
+<p>If you can contribute to either of these critical areas, please reach out:</p>
+<p>📧 <strong>rangzen-revival@protonmail.com</strong></p>
+<p>While De Novo Group has resources and connections to address both aspects, these remain the two most challenging pillars for successful deployment.</p>
+<hr>
+<h2 id="table-of-contents">TABLE OF CONTENTS</h2>
+<ol>
+<li><strong>Context: The Iran Crisis</strong></li>
+<li><strong>Organization: De Novo Group</strong></li>
+<li><strong>The Technology: How Rangzen Works</strong></li>
+<li><strong>Technical Foundation</strong></li>
+<li><strong>Comparative Analysis vs Alternatives</strong></li>
+<li><strong>Development Plan</strong></li>
+<li><strong>Deployment Strategy</strong></li>
+<li><strong>Resources &amp; Timeline</strong></li>
+<li><strong>THE ASK - How You Can Help</strong></li>
+</ol>
+<p><strong>Appendices:</strong></p>
+<ul>
+<li>Appendix A: Complete Technical Comparison (Rangzen vs. Briar, Bridgefy, Session, LoRa)</li>
+<li>Appendix B: Original Research Paper Summary (<a href="https://arxiv.org/abs/1612.03371">arXiv:1612.03371</a>)</li>
+<li>Appendix C: Simulation Results and Performance Metrics</li>
+<li>Appendix D: Security Threat Model and Cryptographic Protocols</li>
+</ul>
+<hr>
+<p>\newpage</p>
+<h2 id="1-context-the-iran-crisis">1. CONTEXT: THE IRAN CRISIS</h2>
+<h3 id="11-the-current-situation">1.1 The Current Situation</h3>
+<p>On January 8, 2026, the Iranian government initiated what internet monitoring organizations describe as the <strong>most sophisticated and severe internet blackout in the country's history</strong>. This shutdown occurred on day 12 of nationwide protests that began December 28, 2025, sparked by economic collapse in Tehran's Grand Bazaar. The uprising has been characterized as <strong>the largest challenge to the Islamic Republic since the 1979 revolution</strong>.</p>
+<p><strong>Key Facts (as of January 18, 2026):</strong></p>
+<ul>
+<li><strong>Scope:</strong> 92 million residents disconnected from all internet services</li>
+<li><strong>Duration:</strong> Government officials state connectivity will not return before March 20, 2026 (Nowruz/Iranian New Year)—potentially permanent</li>
+<li><strong>Technology sophistication:</strong> Advanced whitelisting, TLS/DNS protocol interference, active Starlink satellite blocking</li>
+<li><strong>Human cost:</strong> Reports indicate 2,000+ protesters killed in 48 hours during peak crackdown (January 8-10); total casualties likely much higher but unverified due to communication blackout</li>
+<li><strong>Communication infrastructure:</strong>
+<ul>
+<li>Internet: 97% reduction from normal levels</li>
+<li>Cellular data: Blocked nationwide</li>
+<li>SMS: Sporadic availability, heavily monitored</li>
+<li>Landline phones: Intermittent service</li>
+<li>Starlink: Government actively jamming signals despite diaspora distribution efforts</li>
+<li>VPN/Tor: Ineffective—regime blocking at protocol level, not just endpoint filtering</li>
+</ul>
+</li>
+</ul>
+<h3 id="12-understanding-modern-internet-blackouts">1.2 Understanding Modern Internet Blackouts</h3>
+<p><strong>For non-technical readers:</strong> Most people understand censorship as &quot;blocking Facebook&quot; or &quot;banning Twitter.&quot; Iran's blackout is categorically different—it's the digital equivalent of cutting every telephone line, destroying every radio tower, and jamming every satellite in a city of 92 million people simultaneously.</p>
+<p><strong>How modern internet works (simplified):</strong></p>
+<ol>
+<li>Your phone connects to a cell tower (for cellular data) or WiFi router</li>
+<li>That tower/router connects through cables to an Internet Service Provider (ISP)</li>
+<li>Your ISP connects to other ISPs through international fiber optic cables</li>
+<li>Data routes through this interconnected web to reach the destination server</li>
+<li>Response travels back through the same path</li>
+</ol>
+<p><strong>What Iran did:</strong></p>
+<ul>
+<li>Ordered all ISPs to stop routing international traffic (Border Gateway Protocol manipulation)</li>
+<li>Disabled cellular data nationwide (control through state telecom companies)</li>
+<li>Interfered with core internet protocols (TLS, DNS) to break VPNs and circumvention tools</li>
+<li>Actively jammed Starlink satellite signals in urban areas</li>
+<li>Left minimal &quot;whitelisted&quot; access for government officials only (~3% connectivity)</li>
+</ul>
+<p><strong>Result:</strong> Traditional communication tools—WhatsApp, Telegram, Signal, Twitter, email—<em>all become completely useless</em> because they require infrastructure that no longer exists or is under complete state control.</p>
+<h3 id="13-why-this-is-different-from-previous-blackouts">1.3 Why This Is Different From Previous Blackouts</h3>
+<p>Iran has imposed internet restrictions before (2009 Green Movement, 2019 fuel protests), but January 2026 represents a <strong>qualitative escalation:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>2019 &quot;Bloody November&quot;</th>
+<th>2026 Current Crisis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Duration</td>
+<td>5 days</td>
+<td>10+ weeks planned</td>
+</tr>
+<tr>
+<td>Scope</td>
+<td>~93% shutdown</td>
+<td>97%+ &quot;absolute isolation&quot;</td>
+</tr>
+<tr>
+<td>Casualties</td>
+<td>~1,500 killed</td>
+<td>2,000+ in first 48 hours</td>
+</tr>
+<tr>
+<td>Sophistication</td>
+<td>Basic BGP withdrawal</td>
+<td>Protocol-level interference, Starlink jamming</td>
+</tr>
+<tr>
+<td>Circumvention</td>
+<td>VPNs partially effective</td>
+<td>Traditional tools ineffective</td>
+</tr>
+</tbody>
+</table>
+<p><strong>FilterWatch assessment:</strong> <em>&quot;State media and government spokespersons have already signaled that this is a permanent shift, warning that unrestricted access will not return after 2026.&quot;</em> Iran is pursuing <strong>&quot;Absolute Digital Isolation&quot;</strong>—complete control of information flow, similar to North Korea's model.</p>
+<h3 id="14-the-technical-challenge">1.4 The Technical Challenge</h3>
+<p>Iran's blackout represents a <strong>worst-case scenario</strong> for dissent communication, combining multiple adversarial conditions:</p>
+<p><strong>Infrastructure Constraints:</strong></p>
+<ol>
+<li>No internet access: Cannot use servers, cloud services, web-based tools</li>
+<li>No cellular data: Cannot use 4G/5G networks for connectivity</li>
+<li>SMS unreliable: Sporadic availability, heavily monitored when functional</li>
+<li>Satellite jamming: Starlink and other satellite services actively blocked</li>
+</ol>
+<p><strong>Adversarial Conditions:</strong></p>
+<ol>
+<li>Active state surveillance of any remaining communication channels</li>
+<li>Infiltration attempts by regime agents</li>
+<li>Disinformation campaigns to confuse and demoralize protesters</li>
+<li>Physical danger to anyone identified as organizing protests</li>
+</ol>
+<p><strong>Required Solution Properties:</strong></p>
+<ul>
+<li>Must work without ANY infrastructure (internet, cellular, satellite)</li>
+<li>Must be anonymous to protect users from identification</li>
+<li>Must resist infiltration and propaganda injection</li>
+<li>Must prioritize critical safety information</li>
+<li>Must work on existing smartphones without special hardware</li>
+</ul>
+<p><strong>Rangzen was specifically designed to meet ALL of these requirements.</strong></p>
+<hr>
+<p>\newpage</p>
+<h2 id="2-organization-de-novo-group">2. ORGANIZATION: DE NOVO GROUP</h2>
+<h3 id="21-about-de-novo-group">2.1 About De Novo Group</h3>
+<p><strong>De Novo Group</strong> is a California-based 501(c)(3) nonprofit organization with nearly two decades of experience deploying critical communications infrastructure in developing regions and conflict zones worldwide.</p>
+<p><strong>Organization Details:</strong></p>
+<ul>
+<li><strong>Legal Status:</strong> 501(c)(3) tax-exempt nonprofit</li>
+<li><strong>Location:</strong> California, USA</li>
+<li><strong>Founded:</strong> 2008</li>
+<li><strong>Focus Areas:</strong> Information and Communication Technologies for Development (ICTD), rural connectivity, dissent networking, humanitarian technology</li>
+</ul>
+<h3 id="22-track-record">2.2 Track Record</h3>
+<p>De Novo Group has managed multimillion-dollar projects deploying communications networks across Africa, Asia, and Latin America, including:</p>
+<p><strong>Major Accomplishments:</strong></p>
+<ul>
+<li><strong>$2M U.S. State Department Grant (2014-2016):</strong> Funded the original Murmur/Rangzen Android application development, including third-party security audit by iSEC Partners</li>
+<li><strong>Rural Connectivity Projects:</strong> Deployed wireless networks serving hundreds of thousands of users in regions with no existing infrastructure</li>
+<li><strong>Conflict Zone Operations:</strong> Successfully operated in politically sensitive environments requiring security-conscious deployment practices</li>
+<li><strong>Academic Partnerships:</strong> Collaborated with UC Berkeley's TIER Group (Technology and Infrastructure for Emerging Regions) on peer-reviewed research</li>
+</ul>
+<h3 id="23-leadership">2.3 Leadership</h3>
+<p><strong>Executive Director: Dr. Yahel Ben-David</strong></p>
+<p>Dr. Ben-David holds a Ph.D. in Electrical Engineering and Computer Sciences from UC Berkeley (2015), where he <strong>coined the term &quot;dissent networking&quot;</strong> and co-authored the original Rangzen research paper (<a href="https://arxiv.org/abs/1612.03371">arXiv:1612.03371</a>) under advisor Eric Brewer (Google VP, inventor of the CAP Theorem). His dissertation, <em>&quot;Connecting the Last Billion,&quot;</em> established theoretical foundations for communication systems in adversarial environments.</p>
+<p><strong>Operational Experience:</strong></p>
+<ul>
+<li><strong>Founded AirJaldi (2005–2011):</strong> Wireless ISP serving 400,000+ users in Indian Himalayas, including the Tibetan government-in-exile in Dharamsala—built critical communications infrastructure where none existed, under politically sensitive conditions</li>
+<li><strong>Executive Director, De Novo Group (2008–present):</strong> Manages multimillion-dollar ICTD projects across Africa, Asia, and Latin America</li>
+<li><strong>UC Berkeley TIER Group (2009–2015):</strong> Published extensively on rural networking and security in developing contexts</li>
+<li><strong>Enterprise Security Background:</strong> Co-founded Xpert Group; VP Security positions at multiple firms; designed networks for Fortune 500 companies and governments</li>
+</ul>
+<p><strong>Board of Directors:</strong></p>
+<ul>
+<li>Experienced professionals in nonprofit governance, technology, and international development</li>
+<li>Oversight ensures accountability and responsible use of resources</li>
+<li>Track record of successful project delivery and financial stewardship</li>
+</ul>
+<h3 id="24-why-de-novo-group-for-this-project">2.4 Why De Novo Group for This Project</h3>
+<p><strong>Unique Qualifications:</strong></p>
+<ol>
+<li><strong>Original developers:</strong> De Novo Group received the State Department funding that built the original Murmur application</li>
+<li><strong>Technical expertise:</strong> Dr. Ben-David co-authored the peer-reviewed research and understands the cryptographic protocols intimately</li>
+<li><strong>Deployment experience:</strong> Two decades of operating in challenging environments, including politically sensitive regions</li>
+<li><strong>Established infrastructure:</strong> Existing nonprofit structure, financial accountability, and operational capacity</li>
+<li><strong>Security consciousness:</strong> Experience working with dissidents, activists, and governments-in-exile</li>
+</ol>
+<p>Most academic projects fail in deployment because researchers don't understand operational realities. Most practitioner-built tools lack theoretical soundness and fall to sophisticated attacks. De Novo Group has both the mathematical rigor to validate cryptographic protocols <em>and</em> the field experience to navigate hostile deployment environments.</p>
+<hr>
+<p>\newpage</p>
+<h2 id="3-the-technology-how-rangzen-works">3. THE TECHNOLOGY: HOW RANGZEN WORKS</h2>
+<h3 id="31-the-core-concept-delay-tolerant-mesh-networking">3.1 The Core Concept: Delay-Tolerant Mesh Networking</h3>
+<p>Traditional messaging requires a continuous path between sender and receiver—like a phone call where both parties must be connected simultaneously through cell towers and internet infrastructure. Rangzen works fundamentally differently.</p>
+<p><strong>Delay-Tolerant Networking (DTN)</strong> allows messages to propagate even when no continuous path exists. Messages hop from device to device, waiting for opportunities to spread further. This is the same principle used by NASA to communicate with deep space probes, where signals may take hours or days to reach their destination.</p>
+<p><strong>How Rangzen implements DTN:</strong></p>
+<pre class="hljs"><code><div>┌─────────────────────────────────────────────────────────────────┐
+│                    RANGZEN MESSAGE FLOW                         │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│   [User A]  ──Bluetooth──&gt;  [User B]  ──WiFi Direct──&gt;  [User C]│
+│      │                         │                           │    │
+│      │                    (walks to                   (takes    │
+│      │                     new area)                   bus)     │
+│      │                         │                           │    │
+│      v                         v                           v    │
+│   [User D]                 [User E]                    [User F] │
+│      │                         │                           │    │
+│      └─────────────────────────┴───────────────────────────┘    │
+│                                                                 │
+│   Result: Message from User A reaches Users B-F without any     │
+│   central infrastructure, even across different neighborhoods   │
+│   and cities.                                                   │
+└─────────────────────────────────────────────────────────────────┘
+</div></code></pre>
+<h3 id="32-physical-layer-how-phones-connect">3.2 Physical Layer: How Phones Connect</h3>
+<p>Rangzen uses two built-in smartphone radios that work without cellular or WiFi infrastructure:</p>
+<p><strong>Bluetooth Low Energy (BLE):</strong></p>
+<ul>
+<li>Range: ~10-30 meters</li>
+<li>Power: Very low battery consumption</li>
+<li>Use: Discovery—finding nearby Rangzen users</li>
+<li>Works: In crowds, public transit, markets, anywhere people gather</li>
+</ul>
+<p><strong>WiFi Direct:</strong></p>
+<ul>
+<li>Range: ~50-100 meters</li>
+<li>Speed: Fast data transfer</li>
+<li>Use: Message exchange—transferring hundreds of messages in seconds</li>
+<li>Works: Peer-to-peer without any WiFi router or access point</li>
+</ul>
+<p><strong>Connection Sequence:</strong></p>
+<ol>
+<li>Phone continuously broadcasts BLE beacon identifying itself as Rangzen user</li>
+<li>When two Rangzen phones come within range, they detect each other</li>
+<li>Phones establish WiFi Direct connection (takes 2-3 seconds)</li>
+<li>Phones exchange all new messages (takes 3-7 seconds depending on volume)</li>
+<li>Connection closes; phones continue scanning for new contacts</li>
+</ol>
+<p><strong>This happens automatically, invisibly, without user intervention.</strong></p>
+<h3 id="33-the-inter-city-bridge-human-carriers">3.3 The Inter-City Bridge: Human Carriers</h3>
+<p>One of Rangzen's most powerful features is how it leverages human mobility to bridge geographic gaps:</p>
+<p><strong>Scenario: Tehran to Isfahan</strong></p>
+<pre class="hljs"><code><div>Morning in Tehran:                    Evening in Isfahan:
+┌──────────────────┐                 ┌──────────────────┐
+│ Protesters share │                 │ Messages from    │
+│ messages about   │                 │ Tehran arrive    │
+│ police movements │                 │ with bus         │
+│        ↓         │                 │ passengers       │
+│ [Bus Passenger]  │ ══════════════&gt; │        ↓         │
+│ receives 500     │   8-hour ride   │ Isfahan protests │
+│ messages         │                 │ now informed     │
+└──────────────────┘                 └──────────────────┘
+</div></code></pre>
+<p>A single person traveling between cities carries hundreds of messages in their phone's Rangzen database. Upon arrival, those messages automatically propagate to the local network. <strong>No internet required. No coordination needed. Just people moving through their daily lives.</strong></p>
+<p>This is why the system is called &quot;delay-tolerant&quot;—messages may take hours or days to reach distant locations, but they <em>do</em> reach them, carried by the natural movement of people.</p>
+<h3 id="34-the-four-key-innovations">3.4 The Four Key Innovations</h3>
+<p><strong>INNOVATION 0: Complete Anonymity</strong></p>
+<p>Users are identified only by cryptographic keys, not names or phone numbers. Messages cannot be traced back to real identities. The network cannot be mapped to identify participants. Yet trusted voices still emerge through the social trust mechanism.</p>
+<p><strong>INNOVATION 1: Epidemic Broadcast</strong></p>
+<p>Unlike WhatsApp/Signal where you message specific people, Rangzen broadcasts to everyone. Every message propagates to every reachable user. This is essential for protest coordination where you need to inform strangers, not just friends.</p>
+<p><strong>INNOVATION 2: PSI-Ca Social Trust (Sybil Defense)</strong></p>
+<p>The regime's obvious attack: flood the network with fake accounts spreading disinformation. Rangzen defeats this using Private Set Intersection with Cardinality (PSI-Ca):</p>
+<pre class="hljs"><code><div>┌─────────────────────────────────────────────────────────────────┐
+│                    PSI-Ca TRUST CALCULATION                     │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│   Phone A has friends: {Alice, Bob, Carol, Dave, Eve}           │
+│   Phone B has friends: {Bob, Carol, Frank, Grace}               │
+│                                                                 │
+│   PSI-Ca computes: &quot;You have 2 mutual friends&quot;                  │
+│   WITHOUT revealing: WHO those friends are                      │
+│                                                                 │
+│   Result: Messages from people with many mutual friends         │
+│   (real community members) propagate faster than messages       │
+│   from accounts with few connections (likely regime agents)     │
+└─────────────────────────────────────────────────────────────────┘
+</div></code></pre>
+<p><strong>INNOVATION 3: Priority-Based Routing</strong></p>
+<p>When bandwidth is limited (hundreds of phones trying to connect simultaneously), Rangzen prioritizes:</p>
+<ol>
+<li>Messages from highly-trusted sources (many mutual friends)</li>
+<li>Recent messages over old ones</li>
+<li>Safety-critical content markers</li>
+</ol>
+<p>This ensures <em>&quot;Police blocking Azadi Square&quot;</em> gets through before casual messages.</p>
+<hr>
+<p>\newpage</p>
+<h2 id="4-technical-foundation">4. TECHNICAL FOUNDATION</h2>
+<h3 id="41-original-research">4.1 Original Research</h3>
+<p>Rangzen's design is documented in peer-reviewed academic research:</p>
+<p><strong>Primary Paper:</strong> Lerner, A., Ben-David, Y., Winkelmann, A., &amp; Brewer, E. (2016). <em>&quot;Rangzen: Delay-Tolerant Networking for Circumventing Communications Blackouts&quot;</em> (<a href="https://arxiv.org/abs/1612.03371">arXiv:1612.03371</a>)</p>
+<p><strong>Key Findings:</strong></p>
+<ul>
+<li>Simulations using real mobility data from San Francisco and Milan</li>
+<li>Message propagation reaches 80-90% of users within 24-48 hours</li>
+<li>PSI-Ca protocol successfully filters Sybil attacks with up to 10x fake accounts</li>
+<li>Battery consumption acceptable for multi-day operation</li>
+</ul>
+<h3 id="42-original-implementation">4.2 Original Implementation</h3>
+<p><strong>Murmur Android Application (2015-2016):</strong></p>
+<ul>
+<li>~17,000 lines of Java code</li>
+<li>Funded by $2M U.S. State Department grant to De Novo Group</li>
+<li>Third-party security audit by iSEC Partners</li>
+<li>Successfully tested on Android 5.x devices</li>
+</ul>
+<p><strong>Codebase Status:</strong></p>
+<ul>
+<li>Original code: Functional but targeting obsolete Android APIs</li>
+<li>Cryptographic protocols: Mathematically sound, implementation valid</li>
+<li>Architecture: Well-documented, suitable for modernization</li>
+</ul>
+<h3 id="43-modernization-requirements">4.3 Modernization Requirements</h3>
+<p><strong>Android Updates Needed:</strong></p>
+<ul>
+<li>Target Android 14+ (API level 34)</li>
+<li>Modern Bluetooth LE APIs (BluetoothLeScanner, BluetoothLeAdvertiser)</li>
+<li>WiFi Direct updates for Android 10+ privacy changes</li>
+<li>Background execution handling for Android 12+ restrictions</li>
+<li>Battery optimization exemption handling</li>
+</ul>
+<p><strong>iOS Development (New):</strong></p>
+<ul>
+<li>Swift/SwiftUI implementation</li>
+<li>Core Bluetooth for BLE operations</li>
+<li>MultipeerConnectivity framework for device-to-device communication</li>
+<li>Background App Refresh and BGTaskScheduler for persistent operation</li>
+</ul>
+<h3 id="44-security-properties">4.4 Security Properties</h3>
+<p><strong>Anonymity Guarantees:</strong></p>
+<ul>
+<li>No phone numbers or real names stored</li>
+<li>Cryptographic identities only</li>
+<li>No central server with user database</li>
+<li>Network topology cannot be reconstructed from captured devices</li>
+</ul>
+<p><strong>Cryptographic Protocols:</strong></p>
+<ul>
+<li>PSI-Ca: Private Set Intersection with Cardinality</li>
+<li>Diffie-Hellman key exchange for secure connections</li>
+<li>Message authentication to prevent tampering</li>
+<li>Forward secrecy for connection establishment</li>
+</ul>
+<p><strong>Attack Resistance:</strong></p>
+<ul>
+<li>Sybil attacks: Mitigated by PSI-Ca social trust</li>
+<li>Man-in-the-middle: Cryptographic authentication</li>
+<li>Traffic analysis: No central aggregation point</li>
+<li>Device seizure: No identifying information stored</li>
+</ul>
+<hr>
+<p>\newpage</p>
+<h2 id="5-comparative-analysis-vs-alternatives">5. COMPARATIVE ANALYSIS VS ALTERNATIVES</h2>
+<h3 id="51-why-not-use-existing-tools">5.1 Why Not Use Existing Tools?</h3>
+<p>We evaluated all major alternatives against Iran 2026 requirements:</p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Rangzen</th>
+<th>Briar</th>
+<th>Bridgefy</th>
+<th>Signal</th>
+<th>LoRa Mesh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Works offline</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>❌</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Broadcast messaging</td>
+<td>✅</td>
+<td>❌</td>
+<td>✅</td>
+<td>❌</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Anonymous</td>
+<td>✅</td>
+<td>Partial</td>
+<td>❌</td>
+<td>❌</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Spam/Sybil defense</td>
+<td>✅</td>
+<td>❌</td>
+<td>❌</td>
+<td>N/A</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>No special hardware</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>Priority routing</td>
+<td>✅</td>
+<td>❌</td>
+<td>❌</td>
+<td>N/A</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>Audited security</td>
+<td>✅</td>
+<td>✅</td>
+<td>❌*</td>
+<td>✅</td>
+<td>Varies</td>
+</tr>
+</tbody>
+</table>
+<p>*Bridgefy had critical vulnerabilities discovered in 2020</p>
+<h3 id="52-detailed-comparison">5.2 Detailed Comparison</h3>
+<p><strong>Briar:</strong></p>
+<ul>
+<li>✅ Excellent security, open source, audited</li>
+<li>❌ Point-to-point only—cannot broadcast to strangers</li>
+<li>❌ No spam filtering—would be overwhelmed by regime disinformation</li>
+<li>❌ Limited mesh capability—primarily Tor-based</li>
+</ul>
+<p><strong>Bridgefy:</strong></p>
+<ul>
+<li>❌ Critical security vulnerabilities (disclosed 2020)</li>
+<li>❌ No anonymity—users identified by phone number</li>
+<li>❌ Proprietary, closed source</li>
+<li>❌ Company has cooperated with authorities in past</li>
+</ul>
+<p><strong>Signal:</strong></p>
+<ul>
+<li>✅ Excellent encryption</li>
+<li>❌ Requires internet—completely useless during blackout</li>
+<li>❌ Requires phone numbers—no anonymity</li>
+</ul>
+<p><strong>LoRa/Meshtastic:</strong></p>
+<ul>
+<li>✅ Long range, good for rural areas</li>
+<li>❌ Requires specialized hardware—cannot deploy at scale in Iran</li>
+<li>❌ No Sybil defense</li>
+</ul>
+<h3 id="53-the-unique-rangzen-advantage">5.3 The Unique Rangzen Advantage</h3>
+<p><strong>No existing tool combines:</strong></p>
+<ol>
+<li>Infrastructure-independent operation</li>
+<li>Anonymous broadcast messaging</li>
+<li>Cryptographic spam/infiltrator filtering</li>
+<li>Priority-based routing for critical messages</li>
+</ol>
+<p>These features are architectural—they cannot be added to existing tools without fundamental redesign. Rangzen was purpose-built for this exact scenario.</p>
+<hr>
+<p>\newpage</p>
+<h2 id="6-development-plan">6. DEVELOPMENT PLAN</h2>
+<h3 id="61-ai-accelerated-development">6.1 AI-Accelerated Development</h3>
+<p><strong>The technical obsolescence of the 2016 codebase is nearly irrelevant</strong> with modern AI-assisted development tools. Dr. Ben-David has access to state-of-the-art AI coding agents capable of translating Rangzen's validated cryptographic protocols and social trust algorithms into modern implementations <strong>within days</strong>.</p>
+<p><strong>Why this works:</strong> The original 17,000 lines of Java code serve as a <strong>precise specification</strong>—the algorithms, protocol state machines, and security properties are fully documented in both the code and the peer-reviewed academic paper. The hard intellectual work (protocol design, threat model analysis, cryptographic proofs, simulation validation) was completed in 2015-2016 and is <strong>timeless</strong>. What has changed is merely the Android API surface and iOS development requirements—translation work that modern AI excels at.</p>
+<p><strong>Concrete example:</strong> The PSI-Ca cryptographic protocol implementation uses standard Diffie-Hellman primitives. Modern Android uses the same operations through slightly different API calls. An AI agent can:</p>
+<ol>
+<li>Parse the original implementation to extract the mathematical operations</li>
+<li>Look up current Android 14 cryptographic APIs</li>
+<li>Generate equivalent modern code</li>
+<li>Write comprehensive unit tests to validate equivalence</li>
+</ol>
+<p><strong>Dr. Ben-David provides the cryptographic understanding and security review; AI provides development velocity.</strong></p>
+<h3 id="62-development-timeline">6.2 Development Timeline</h3>
+<p><strong>Phase 1: Core Modernization (Week 1-2)</strong></p>
+<ul>
+<li>Port Bluetooth LE scanning/advertising to Android 14 APIs</li>
+<li>Update WiFi Direct implementation for modern Android</li>
+<li>Implement background execution for Android 12+</li>
+<li>Basic iOS prototype using MultipeerConnectivity</li>
+</ul>
+<p><strong>Phase 2: Protocol Implementation (Week 2-3)</strong></p>
+<ul>
+<li>PSI-Ca social trust protocol on both platforms</li>
+<li>Message storage and propagation logic</li>
+<li>Priority routing implementation</li>
+<li>Cross-platform interoperability testing</li>
+</ul>
+<p><strong>Phase 3: QA Infrastructure (Week 3-4)</strong></p>
+<ul>
+<li>QA mode telemetry system</li>
+<li>Crash reporting and analytics</li>
+<li>Message propagation tracking (QA mode only)</li>
+<li>Volunteer coordination platform</li>
+</ul>
+<p><strong>Phase 4: Hardening (Week 4-6)</strong></p>
+<ul>
+<li>Security review of new implementation</li>
+<li>Battery optimization</li>
+<li>Edge case handling</li>
+<li>Performance tuning for high-density scenarios</li>
+</ul>
+<h3 id="63-qa-mode-architecture">6.3 QA Mode Architecture</h3>
+<p>The application includes a QA mode (checkbox, unchecked by default) for volunteer testers:</p>
+<p><strong>What QA Mode Does:</strong></p>
+<ul>
+<li>Collects crash reports and bug data</li>
+<li>Tracks message propagation timing (anonymized)</li>
+<li>Reports battery consumption metrics</li>
+<li>Logs connection success/failure rates</li>
+</ul>
+<p><strong>What QA Mode Does NOT Do:</strong></p>
+<ul>
+<li>Does NOT use internet for message propagation (simulates Iran scenario)</li>
+<li>Does NOT collect message content</li>
+<li>Does NOT identify users or their locations</li>
+</ul>
+<p><strong>Internet usage in QA mode is limited to technical telemetry only.</strong></p>
+<hr>
+<p>\newpage</p>
+<h2 id="7-deployment-strategy">7. DEPLOYMENT STRATEGY</h2>
+<h3 id="71-distribution-challenge">7.1 Distribution Challenge</h3>
+<p>The primary obstacle is getting the application onto phones inside Iran during a total internet blackout.</p>
+<p><strong>Distribution Channels Under Evaluation:</strong></p>
+<ol>
+<li><strong>Diaspora Networks:</strong> Iranian communities abroad with family connections inside Iran</li>
+<li><strong>Physical Media:</strong> USB drives, SD cards smuggled across borders</li>
+<li><strong>Bluetooth Seeding:</strong> Distribute near border crossings, airports</li>
+<li><strong>Pre-positioned:</strong> Get app installed before blackout intensifies</li>
+<li><strong>NGO Channels:</strong> Organizations with existing Iran presence</li>
+<li><strong>Journalist Networks:</strong> Media organizations with sources inside Iran</li>
+</ol>
+<h3 id="72-bootstrapping-the-network">7.2 Bootstrapping the Network</h3>
+<p>Rangzen requires a critical mass of users before message propagation becomes effective. Strategy for achieving density:</p>
+<p><strong>Phase 1: Seed Users</strong></p>
+<ul>
+<li>Target: 1,000-5,000 committed users in major cities</li>
+<li>Method: Trusted distribution through verified channels</li>
+<li>Focus: Tehran, Isfahan, Mashhad, Tabriz</li>
+</ul>
+<p><strong>Phase 2: Organic Growth</strong></p>
+<ul>
+<li>Seed users share with trusted contacts</li>
+<li>App includes secure sharing mechanism (Bluetooth transfer)</li>
+<li>Word-of-mouth within protest networks</li>
+</ul>
+<p><strong>Phase 3: Critical Mass</strong></p>
+<ul>
+<li>Target: 50,000+ users nationwide</li>
+<li>At this density, simulations show 80-90% message propagation within 24-48 hours</li>
+<li>Network becomes self-sustaining</li>
+</ul>
+<h3 id="73-operational-security">7.3 Operational Security</h3>
+<p><strong>For Distribution Volunteers:</strong></p>
+<ul>
+<li>Compartmentalized knowledge—no single point of failure</li>
+<li>Secure communication channels for coordination</li>
+<li>Plausible deniability where possible</li>
+<li>No records linking volunteers to distribution</li>
+</ul>
+<p><strong>For End Users in Iran:</strong></p>
+<ul>
+<li>App disguised with innocuous name/icon</li>
+<li>No identifying information stored</li>
+<li>Panic button to quickly delete app and data</li>
+<li>Works with phone in airplane mode</li>
+</ul>
+<hr>
+<p>\newpage</p>
+<h2 id="8-resources--timeline">8. RESOURCES &amp; TIMELINE</h2>
+<h3 id="81-development-resources">8.1 Development Resources</h3>
+<p><strong>Immediate (Self-Funded):</strong></p>
+<ul>
+<li>Dr. Ben-David begins development January 19, 2026, at personal expense</li>
+<li>AI-assisted development tools (already available)</li>
+<li>Existing De Novo Group infrastructure</li>
+</ul>
+<p><strong>Needed:</strong></p>
+<ul>
+<li>Additional mobile developers for iOS parallel track</li>
+<li>Security auditor for review before deployment</li>
+<li>Server infrastructure for QA telemetry</li>
+<li>Volunteer coordination resources</li>
+</ul>
+<h3 id="82-timeline">8.2 Timeline</h3>
+<table>
+<thead>
+<tr>
+<th>Week</th>
+<th>Milestone</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Week 1 (Jan 19-25)</td>
+<td>Core Android modernization complete</td>
+</tr>
+<tr>
+<td>Week 2 (Jan 26-Feb 1)</td>
+<td>PSI-Ca protocol ported, basic iOS</td>
+</tr>
+<tr>
+<td>Week 3 (Feb 2-8)</td>
+<td>QA infrastructure, volunteer testing begins</td>
+</tr>
+<tr>
+<td>Week 4 (Feb 9-15)</td>
+<td>Cross-platform testing, bug fixes</td>
+</tr>
+<tr>
+<td>Week 5 (Feb 16-22)</td>
+<td>Security review, hardening</td>
+</tr>
+<tr>
+<td>Week 6 (Feb 23-Mar 1)</td>
+<td>Distribution preparation</td>
+</tr>
+<tr>
+<td>Week 7+ (Mar 1-20)</td>
+<td>Deployment, monitoring, iteration</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Target:</strong> Deployable application before March 20, 2026 (Nowruz)</p>
+<h3 id="83-budget-estimate">8.3 Budget Estimate</h3>
+<p><strong>Minimum Viable Deployment:</strong></p>
+<ul>
+<li>Development: Self-funded by Dr. Ben-David</li>
+<li>QA Infrastructure: ~$5,000 (cloud services for telemetry)</li>
+<li>Security Audit: ~$15,000-25,000 (abbreviated review)</li>
+<li>Distribution: Volunteer-based, minimal direct cost</li>
+</ul>
+<p><strong>Enhanced Deployment:</strong></p>
+<ul>
+<li>Additional developers: $20,000-40,000</li>
+<li>Comprehensive security audit: $50,000+</li>
+<li>Distribution support: Variable</li>
+<li>Ongoing operations: $5,000/month</li>
+</ul>
+<p>De Novo Group is prepared to begin work immediately with existing resources. Additional funding would accelerate timeline and increase deployment quality.</p>
+<hr>
+<p>\newpage</p>
+<h2 id="9-the-ask-how-you-can-help">9. THE ASK: HOW YOU CAN HELP</h2>
+<h3 id="critical-need-1-distribution-in-iran">Critical Need #1: Distribution in Iran</h3>
+<p><strong>We need connections to networks capable of distributing the application inside Iran.</strong></p>
+<p>If you have:</p>
+<ul>
+<li>Family or trusted contacts inside Iran</li>
+<li>Connections to NGOs operating in Iran</li>
+<li>Relationships with journalists or media with Iran presence</li>
+<li>Knowledge of underground distribution networks</li>
+<li>Experience with similar distribution challenges</li>
+</ul>
+<p><strong>Your help could be the difference between success and failure.</strong></p>
+<h3 id="critical-need-2-qa-volunteers">Critical Need #2: QA Volunteers</h3>
+<p><strong>We need hundreds to thousands of volunteers to test the application.</strong></p>
+<p>Requirements:</p>
+<ul>
+<li>Android phone (initially; iOS coming soon)</li>
+<li>Willingness to install test app</li>
+<li>Live your normal life while app runs in background</li>
+<li>Provide automatic feedback (crashes, bugs, propagation data)</li>
+</ul>
+<p>No technical expertise required. The more diverse the testing population (different phones, locations, usage patterns), the more robust the final application.</p>
+<h3 id="how-to-help">How to Help</h3>
+<p><strong>Contact us at:</strong></p>
+<p>📧 <strong>rangzen-revival@protonmail.com</strong></p>
+<p>Please indicate:</p>
+<ol>
+<li>Which area you can help with (distribution / QA / both / other)</li>
+<li>Relevant experience or connections (keep it vague for security)</li>
+<li>Your availability and commitment level</li>
+</ol>
+<p><strong>Security Note:</strong> For distribution-related inquiries, we will establish secure communication channels. Initial contact via ProtonMail is acceptable; sensitive details will be handled through additional security measures.</p>
+<h3 id="other-ways-to-support">Other Ways to Support</h3>
+<ul>
+<li><strong>Spread the word:</strong> Share this proposal with people who might help</li>
+<li><strong>Technical review:</strong> Security researchers, cryptographers welcome to review</li>
+<li><strong>Funding:</strong> De Novo Group is a 501(c)(3); donations are tax-deductible</li>
+<li><strong>Connections:</strong> Introduce us to relevant organizations, funders, or experts</li>
+</ul>
+<hr>
+<h2 id="conclusion">CONCLUSION</h2>
+<p>Iran's 92 million people are experiencing the most severe communications blackout in modern history. Traditional circumvention tools have failed. Rangzen represents a fundamentally different approach—communication without infrastructure, built on mathematically-proven protocols, funded and developed with U.S. government support, and now being revived by the original team.</p>
+<p><strong>The technology exists. The need is urgent. The window is narrow.</strong></p>
+<p>Development begins January 19, 2026. With your help on distribution and testing, we can deploy a working system before the Iranian New Year on March 20.</p>
+<p><strong>Will you help?</strong></p>
+<p>📧 <strong>rangzen-revival@protonmail.com</strong></p>
+<hr>
+<p><em>De Novo Group is a 501(c)(3) nonprofit organization. EIN: [To be added]</em></p>
+<p><em>For technical details, see the original research: <a href="https://arxiv.org/abs/1612.03371">arXiv:1612.03371</a></em></p>
+
+</body>
+</html>
