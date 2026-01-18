@@ -52,7 +52,7 @@ A comprehensive technical evaluation demonstrates that **no existing tool—not 
 
 **This is not an academic exercise—it's a time-critical deployment opportunity.** Iran's blackout is planned to extend through March 20, 2026 (Iranian New Year), providing a critical window for a technology specifically designed for this exact threat model.
 
-**Development begins January 19, 2026** The technical analysis demonstrates that Rangzen's epidemic broadcast model, PSI-Ca social trust, and priority routing represent fundamental design innovations that cannot be replicated by patching existing tools. For the Iran 2026 use case—mass protest coordination during total infrastructure blackout with active state-level infiltration—Rangzen is architecturally superior to all alternatives.
+**Development begins January 19, 2026. Target deployment: January 29, 2026.** An aggressive 10-day sprint will produce a deployment-ready Android application, with QA testing continuing in parallel. Rangzen's epidemic broadcast model, PSI-Ca social trust, and priority routing represent fundamental design innovations that cannot be replicated by patching existing tools. For the Iran 2026 use case—mass protest coordination during total infrastructure blackout with active state-level infiltration—Rangzen is architecturally superior to all alternatives.
 
 ---
 
@@ -511,29 +511,22 @@ These features are architectural—they cannot be added to existing tools withou
 
 ### 6.2 Development Timeline
 
-**Phase 1: Core Modernization (Week 1-2)**
-- Port Bluetooth LE scanning/advertising to Android 14 APIs
-- Update WiFi Direct implementation for modern Android
-- Implement background execution for Android 12+
-- Basic iOS prototype using MultipeerConnectivity
+**AGGRESSIVE 10-DAY SPRINT TO DEPLOYMENT (January 19-29, 2026)**
 
-**Phase 2: Protocol Implementation (Week 2-3)**
-- PSI-Ca social trust protocol on both platforms
-- Message storage and propagation logic
-- Priority routing implementation
-- Cross-platform interoperability testing
+| Day | Milestone |
+|-----|-----------|
+| Day 1-2 (Jan 19-20) | Port Bluetooth LE + WiFi Direct to Android 14 APIs |
+| Day 3-4 (Jan 21-22) | PSI-Ca protocol implementation, message propagation |
+| Day 5-6 (Jan 23-24) | QA telemetry infrastructure, background execution |
+| Day 7-8 (Jan 25-26) | Integration testing, critical bug fixes |
+| Day 9-10 (Jan 27-28) | Final hardening, APK ready for distribution |
+| **Jan 29** | **🚀 DEPLOYMENT-READY** |
 
-**Phase 3: QA Infrastructure (Week 3-4)**
-- QA mode telemetry system
-- Crash reporting and analytics
-- Message propagation tracking (QA mode only)
-- Volunteer coordination platform
-
-**Phase 4: Hardening (Week 4-6)**
-- Security review of new implementation
-- Battery optimization
-- Edge case handling
-- Performance tuning for high-density scenarios
+**Post-Deployment (Jan 30 - ongoing):**
+- QA continues with volunteer testers
+- Rapid iteration based on telemetry feedback
+- iOS development in parallel track
+- Distribution ramp-up into Iran
 
 ### 6.3 QA Mode Architecture
 
@@ -619,39 +612,23 @@ Rangzen requires a critical mass of users before message propagation becomes eff
 
 **Needed:**
 - Additional mobile developers for iOS parallel track
-- Security auditor for review before deployment
 - Server infrastructure for QA telemetry
 - Volunteer coordination resources
 
 ### 8.2 Timeline
 
-| Week | Milestone |
+| Date | Milestone |
 |------|-----------|
-| Week 1 (Jan 19-25) | Core Android modernization complete |
-| Week 2 (Jan 26-Feb 1) | PSI-Ca protocol ported, basic iOS |
-| Week 3 (Feb 2-8) | QA infrastructure, volunteer testing begins |
-| Week 4 (Feb 9-15) | Cross-platform testing, bug fixes |
-| Week 5 (Feb 16-22) | Security review, hardening |
-| Week 6 (Feb 23-Mar 1) | Distribution preparation |
-| Week 7+ (Mar 1-20) | Deployment, monitoring, iteration |
+| Jan 19, 2026 | Development begins |
+| Jan 21 | Core Bluetooth/WiFi Direct ported |
+| Jan 24 | PSI-Ca protocol + QA infrastructure complete |
+| Jan 28 | Integration testing complete |
+| **Jan 29** | **🚀 DEPLOYMENT-READY APK** |
+| Jan 30+ | QA with volunteers, rapid iteration |
+| Feb 1+ | Distribution into Iran begins |
+| Ongoing | iOS development, continuous improvement |
 
-**Target:** Deployable application before March 20, 2026 (Nowruz)
-
-### 8.3 Budget Estimate
-
-**Minimum Viable Deployment:**
-- Development: Self-funded by Dr. Ben-David
-- QA Infrastructure: ~$5,000 (cloud services for telemetry)
-- Security Audit: ~$15,000-25,000 (abbreviated review)
-- Distribution: Volunteer-based, minimal direct cost
-
-**Enhanced Deployment:**
-- Additional developers: $20,000-40,000
-- Comprehensive security audit: $50,000+
-- Distribution support: Variable
-- Ongoing operations: $5,000/month
-
-De Novo Group is prepared to begin work immediately with existing resources. Additional funding would accelerate timeline and increase deployment quality.
+**Target:** Deployable Android application by **January 29, 2026** — QA and iteration continues in parallel with deployment.
 
 ---
 
@@ -712,7 +689,7 @@ Iran's 92 million people are experiencing the most severe communications blackou
 
 **The technology exists. The need is urgent. The window is narrow.**
 
-Development begins January 19, 2026. With your help on distribution and testing, we can deploy a working system before the Iranian New Year on March 20.
+Development begins January 19, 2026. With your help on distribution and testing, we will have a deployable application by **January 29, 2026**—just 10 days from now.
 
 **Will you help?**
 
